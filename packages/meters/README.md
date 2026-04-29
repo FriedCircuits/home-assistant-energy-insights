@@ -1,21 +1,19 @@
 # Meter Packages
 
-This folder holds utility-meter definitions split by domain.
+Meter packages define utility meters for the reporting windows used by the dashboards.
 
-Files:
+## Files
 
-- `grid.yaml`
-- `solar.yaml`
-- `home.yaml`
-- `battery.yaml`
-- `ev.yaml`
-- `annual_trueup.yaml`
+- `solar.yaml` tracks solar generation and savings windows.
+- `home.yaml` tracks home load and home-without-EV windows.
+- `grid.yaml` tracks grid import, export, and net usage windows.
+- `battery.yaml` tracks battery charge, discharge, and source-split windows.
+- `ev.yaml` tracks EV charging and solar/grid charging-source windows.
+- `annual_trueup.yaml` tracks annual net-credit import/export meters and reset actions.
 
-Rule: keep raw meter definitions here. Put derived template sensors in `packages/core/`.
+## Conventions
 
-Current convention:
-
-- billing-cycle meters are named `*_billing`
-- true-up-year meters live in `annual_trueup.yaml`
-- annual true-up auto-reset is configurable with `input_number.annual_trueup_reset_month`, `input_number.annual_trueup_reset_day`, and `input_boolean.annual_trueup_auto_reset_enabled`
-- daily/monthly/yearly meters are grouped by domain
+- Daily, monthly, yearly, and billing-cycle meters stay in these domain files.
+- Billing-cycle meters use the `*_billing` suffix.
+- Annual true-up meters are reset manually or by the configurable annual true-up automation.
+- Derived values belong in `packages/core/`, not in meter packages.

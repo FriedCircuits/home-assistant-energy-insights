@@ -1,22 +1,16 @@
 # Dashboard Bundles
 
-This folder holds install-ready dashboard bundles.
+Dashboard bundles are install-ready Lovelace YAML files.
 
-Current bundles:
+## Files
 
-- `full-dashboard.yaml`
-  Public bundle. Includes `overview`, `analytics`, `solar-roi`, `ev`, `battery`, `billing`, `forecasting`, and `config` views plus shared `button-card` templates.
+- `full-dashboard.yaml` includes the complete Energy Insights dashboard:
+  `Overview`, `Analytics`, `Solar ROI`, `EV`, `Battery`, `Billing`, `Forecasting`, and `Config`.
 
-Planned future bundles:
-
-- `energy-only-dashboard.yaml`
-- `ev-only-dashboard.yaml`
-- `battery-only-dashboard.yaml`
-
-Bundles exist so users can install coherent subsets instead of one dashboard trying to degrade gracefully for every missing module.
-
-Rebuild bundles with:
+The bundle is generated from shared templates and individual view files. Edit those source files first, then rebuild the bundle.
 
 ```bash
 ruby scripts/build_dashboard_bundle.rb
 ```
+
+Install the bundle by copying it into your Home Assistant dashboard directory and registering it as a YAML dashboard.

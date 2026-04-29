@@ -1,36 +1,17 @@
 # Core Packages
 
-This folder holds source-agnostic derived logic.
+Core packages contain source-agnostic calculations built on canonical entities, helpers, and utility meters.
 
-Files:
+## Files
 
-- `billing.yaml`
-- `credits.yaml`
-- `energy_mix.yaml`
-- `battery_runtime.yaml`
-- `vpp.yaml`
-- `ev.yaml`
-- `forecasting.yaml`
-- `records.yaml`
+- `billing.yaml` calculates billing-cycle charges, projected cost, and rate summaries.
+- `credits.yaml` calculates grid import/export value, net usage, and annual credit-bank values.
+- `energy_mix.yaml` calculates daily source mix for solar, grid, battery, home load, and EV usage.
+- `battery_runtime.yaml` estimates battery time to empty, reserve, and full charge.
+- `ev.yaml` calculates EV source split, charging percentages, miles, and gas-equivalent comparisons.
+- `forecasting.yaml` calculates billing-cycle progress, forecast confidence, and month-end projections.
+- `records.yaml` tracks peak power records and best/lowest energy days.
+- `roi.yaml` calculates solar savings, payback progress, and breakeven estimates.
+- `vpp.yaml` tracks VPP value, event earnings, and battery payback.
 
-Rule: if logic can work with canonical entities regardless of vendor, it belongs here.
-
-Current split:
-
-- `credits.yaml`
-  Credit-bank and grid-cost math built on top of grid meters and billing rates.
-- `energy_mix.yaml`
-  Solar/battery/grid consumption mix derived from daily meters.
-- `battery_runtime.yaml`
-  Battery time-to-threshold and ETA calculations.
-- `vpp.yaml`
-  VPP valuation, payoff, and event-application logic.
-- `ev.yaml`
-  Source-agnostic EV percentages and miles estimates built on EV meters and helper inputs.
-- `forecasting.yaml`
-  Billing-cycle and calendar progress/status sensors.
-- `records.yaml`
-  Peak power and daily energy record tracking.
-- `roi.yaml`
-  Solar ROI, payback, and savings calculations.
-  Solar savings, breakeven, and payback math built on billing and lifetime energy totals.
+Core packages should not reference private integration entity ids. If a calculation needs source data, expose it through an adapter first.

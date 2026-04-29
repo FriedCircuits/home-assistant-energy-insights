@@ -1,9 +1,19 @@
 # Generic Adapters
 
-These files are templates for users who do not use the Tesla-specific entities supported by `adapters/tesla/`.
+Generic adapters are starting points for systems that do not match the Tesla / Powerwall example.
 
-Copy the generic adapter file that matches the module you want, replace the placeholder entity ids with your own real entities, and include that adapter in Home Assistant.
+Use these when your Home Assistant instance already has useful solar, battery, grid, charger, or EV entities, but their entity ids do not match the canonical names used by Energy Insights.
 
-The goal is to keep all installation-specific mapping in one place.
+## How To Use
 
-Do not edit core packages or dashboards to point at local entity ids.
+1. Copy the adapter file that matches your source data.
+2. Replace each placeholder entity id with the real entity from your Home Assistant instance.
+3. Include the edited adapter package with the rest of the Energy Insights packages.
+4. Leave dashboards and core packages unchanged.
+
+## Files
+
+- `ev.yaml` maps EV battery, charging, range, and plug state entities.
+- `home_power.yaml` maps solar, home load, grid, and battery entities.
+
+All installation-specific entity mapping belongs in adapters. Shared calculations belong in `packages/core/`, and dashboards should only read canonical entities.

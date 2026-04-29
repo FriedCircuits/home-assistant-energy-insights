@@ -1,18 +1,16 @@
 # Dashboard Views
 
-This folder holds standalone dashboard views grouped by domain.
+Views are the editable source files for the public dashboard bundle.
 
-Shared tile styling lives in `../templates/`. Views should reference those shared templates instead of defining their own `button_card_templates` blocks.
+## Files
 
-Current views:
+- `overview.yaml` - live status, daily totals, billing snapshot, weather, and forecast tiles.
+- `analytics.yaml` - energy trends, source mix, records, and best/lowest days.
+- `solar-roi.yaml` - billing impact, solar payback, ROI, and lifetime value.
+- `ev.yaml` - EV battery, charging, source split, miles, and cost.
+- `battery.yaml` - home battery status, runtime estimates, source split, and VPP value.
+- `billing.yaml` - billing-cycle usage, costs, credits, and rate inputs.
+- `forecasting.yaml` - month-end, billing-cycle, and long-range forecast charts.
+- `config.yaml` - dashboard-facing helper controls and reset actions.
 
-- `overview.yaml`
-- `analytics.yaml`
-- `solar-roi.yaml`
-- `ev.yaml`
-- `battery.yaml`
-- `billing.yaml`
-- `forecasting.yaml`
-- `config.yaml`
-
-Views should consume stable entities from the project packages and adapters. They should not carry heavy business logic or source-specific entity ids.
+Views should consume canonical entities from the packages and adapters. Put reusable styling in `dashboards/templates/`, installation-specific mapping in `adapters/`, and shared calculations in `packages/core/`.

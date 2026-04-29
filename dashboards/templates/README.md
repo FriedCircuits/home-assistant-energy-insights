@@ -1,9 +1,9 @@
 # Dashboard Templates
 
-This folder holds shared dashboard template definitions used by the public bundle.
+Shared dashboard templates keep repeated card styling consistent across views.
 
-Current templates:
+## Files
 
-- `button-card-templates.yaml`
+- `button-card-templates.yaml` defines reusable `custom:button-card` templates for metric tiles and dashboard summaries.
 
-Views should reference these shared template names so the public dashboards keep a consistent look and feel while still consuming only canonical entities.
+Views include these templates when the bundle is built. Keep visual styling here when it is reused across multiple views; keep view-specific layout in `dashboards/views/`.

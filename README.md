@@ -2,7 +2,21 @@
 
 Reusable Home Assistant dashboards and YAML packages for solar, battery, grid, EV charging, billing, forecasting, and ROI tracking.
 
+<img src="docs/screenshots/energy-insights-overview.jpeg" alt="Energy Insights dashboard overview" width="720">
+
 Energy Insights is built around a simple boundary: dashboards read stable canonical entities, and adapters map your real Home Assistant entities into that canonical model. That keeps the dashboard portable across different integrations while still allowing source-specific adapters for Tesla, Powerwall, chargers, inverters, and other energy systems.
+
+## Screenshots
+
+Additional dashboard screenshots live in [`docs/screenshots/`](docs/screenshots/).
+
+- [Overview](docs/screenshots/energy-insights-overview.jpeg)
+- [Analytics](docs/screenshots/energy-insights-analytics.jpeg)
+- [Solar ROI](docs/screenshots/energy-insights-roi.jpeg)
+- [EV](docs/screenshots/energy-insights-ev.jpeg)
+- [Battery](docs/screenshots/energy-insights-battery.jpeg)
+- [Forecasting](docs/screenshots/energy-insights-forecast.jpeg)
+- [Config](docs/screenshots/energy-insights-config.jpeg)
 
 ## What's Included
 
@@ -57,7 +71,7 @@ For example, a Tesla / Powerwall install can use `adapters/tesla/`, while a diff
 - `dashboards/bundles/` - install-ready dashboard bundles.
 - `docs/` - install, adapter, and entity model documentation.
 - `examples/` - reference install snippets and adapter examples.
-- `assets/screenshots/` - public dashboard screenshots.
+- `docs/screenshots/` - public dashboard screenshots.
 
 ## Configuration Notes
 
